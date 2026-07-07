@@ -1,0 +1,145 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-06-23T00:00:00.000Z",
+  "title": "Design System: AGD 2.0",
+  "extensions": {
+    "colorMeta": {
+      "navy":        { "role": "primary",  "displayName": "Deep Institutional Navy", "canonical": "#00236f", "tonalRamp": ["#000d29", "#001040", "#001a5c", "#00236f", "#003b88", "#0064d8", "#5b9cf6", "#dce1ff"] },
+      "navy-mid":    { "role": "primary",  "displayName": "Navigation Navy",         "canonical": "#1e3a8a", "tonalRamp": ["#0a1940", "#0f2460", "#1e3a8a", "#2549b0", "#3b6fd4", "#7eabf5", "#b8d3fb", "#dce8ff"] },
+      "navy-light":  { "role": "primary",  "displayName": "Navy Mist",               "canonical": "#dce1ff", "tonalRamp": ["#00236f", "#3b5dc9", "#6480e0", "#9db3f5", "#c2d0fb", "#dce1ff", "#edf1ff", "#f5f6ff"] },
+      "orange":      { "role": "secondary","displayName": "Operational Orange",       "canonical": "#fd761a", "tonalRamp": ["#4a1500", "#7a2200", "#9d4300", "#c55d00", "#fd761a", "#fd9e6a", "#fdc9a8", "#fff4eb"] },
+      "orange-dark": { "role": "secondary","displayName": "Terracotta Deep",          "canonical": "#9d4300", "tonalRamp": ["#2d0d00", "#4a1500", "#7a2200", "#9d4300", "#c55d00", "#e07830", "#f0a870", "#fff4eb"] },
+      "surface":     { "role": "neutral",  "displayName": "Canvas",                  "canonical": "#faf8ff", "tonalRamp": ["#c5c5d3", "#d8d8e8", "#e9e7ef", "#f4f3fa", "#faf8ff", "#fcfbff", "#fdfcff", "#ffffff"] },
+      "surface-low": { "role": "neutral",  "displayName": "Recessed Surface",        "canonical": "#f4f3fa", "tonalRamp": ["#c5c5d3", "#d8d8e8", "#e9e7ef", "#f4f3fa", "#f8f7fd", "#faf8ff", "#fcfbff", "#ffffff"] },
+      "text":        { "role": "neutral",  "displayName": "Ink",                     "canonical": "#1a1b21", "tonalRamp": ["#0a0b0e", "#1a1b21", "#2a2c35", "#3a3c48", "#52545f", "#6b6d78", "#9b9da8", "#d2d4de"] },
+      "muted":       { "role": "neutral",  "displayName": "Annotation",              "canonical": "#444651", "tonalRamp": ["#1a1b21", "#2a2c35", "#3a3c48", "#444651", "#5a5c6a", "#6b7280", "#9b9da8", "#d2d4de"] },
+      "success":     { "role": "tertiary", "displayName": "Operations Green",        "canonical": "#12a05c", "tonalRamp": ["#054528", "#077a44", "#0a8f50", "#12a05c", "#18b870", "#4fd49a", "#9aecc6", "#d1fae5"] },
+      "warning":     { "role": "tertiary", "displayName": "Deadline Amber",          "canonical": "#d97706", "tonalRamp": ["#4a2500", "#7c3d00", "#a85400", "#d97706", "#f0981a", "#f8c060", "#fddfa8", "#fef3c7"] },
+      "error":       { "role": "tertiary", "displayName": "Blocked Terracotta",      "canonical": "#9d4300", "tonalRamp": ["#2d0d00", "#4a1500", "#7a2200", "#9d4300", "#c55d00", "#e07830", "#f0a870", "#fff4eb"] },
+      "info":        { "role": "tertiary", "displayName": "Process Blue",            "canonical": "#1d4ed8", "tonalRamp": ["#0a1660", "#122494", "#1d4ed8", "#2563eb", "#4a87f7", "#93c5fd", "#c3dcfe", "#dbeafe"] }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display / KPI", "purpose": "Operational metrics and KPI values. Large numbers for at-a-glance scanning." },
+      "title":   { "displayName": "Page Title",    "purpose": "One per view. The page-level authority signal." },
+      "body":    { "displayName": "Body",          "purpose": "Default prose, form labels, quotation details. Max 65ch line length." },
+      "label":   { "displayName": "Label",         "purpose": "Table headers, card section labels, badge text. All-caps with tracking." },
+      "data":    { "displayName": "Data",          "purpose": "Table cells, list items, metadata. The operational workhorse." }
+    },
+    "shadows": [
+      { "name": "card",    "value": "0 2px 8px rgba(0,35,111,0.06)",  "purpose": "Always-present card elevation. Never remove from dp-card." },
+      { "name": "hover",   "value": "0 4px 16px rgba(0,35,111,0.10)", "purpose": "Elevated state on hover for interactive cards, modals, dropdowns." },
+      { "name": "overlay", "value": "0 8px 40px rgba(0,0,0,0.20)",   "purpose": "Full overlay weight for modals, drawers, floating panels." },
+      { "name": "orange",  "value": "0 2px 10px rgba(253,118,26,0.30)", "purpose": "Orange button glow. Scoped exclusively to dp-btn--orange." }
+    ],
+    "motion": [
+      { "name": "state-transition", "value": "0.18s ease",              "purpose": "Default for color/border state changes (buttons, tabs, inputs)." },
+      { "name": "shadow-lift",      "value": "0.20s ease",              "purpose": "Shadow transitions on hover cards." },
+      { "name": "active-press",     "value": "translateY(1px)",         "purpose": "Button active state. The physical press signal. Always include on interactive buttons." },
+      { "name": "spinner",          "value": "0.8s linear infinite",    "purpose": "Loading spinner rotation (dp-loading-spinner)." }
+    ],
+    "breakpoints": [
+      { "name": "sidebar-break", "value": "1024px", "purpose": "Below this width, sidebar collapses or overlays." }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button (Navy)",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Workflow-confirming actions: submit, save, proceed. One per form or action group.",
+      "html": "<button class=\"ds-btn-primary\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><polyline points=\"20 6 9 17 4 12\"/></svg>Confirmar</button>",
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; gap: 6px; padding: 8px 16px; border-radius: 8px; font-size: 13px; font-weight: 600; font-family: Inter, 'Segoe UI', system-ui, sans-serif; background: #00236f; color: #fff; border: none; cursor: pointer; transition: background 0.18s, box-shadow 0.18s, transform 0.15s; text-decoration: none; } .ds-btn-primary:hover { background: #1e3a8a; } .ds-btn-primary:active { transform: translateY(1px); } .ds-btn-primary:focus-visible { outline: none; box-shadow: 0 0 0 3px rgba(0,35,111,0.35); }"
+    },
+    {
+      "name": "Primary Button (Orange)",
+      "kind": "button",
+      "refersTo": "button-orange",
+      "description": "The single initiating CTA on a page. Maximum one per visual zone. Creates, launches, publishes.",
+      "html": "<button class=\"ds-btn-orange\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"12\" y1=\"5\" x2=\"12\" y2=\"19\"/><line x1=\"5\" y1=\"12\" x2=\"19\" y2=\"12\"/></svg>Nueva Cotización</button>",
+      "css": ".ds-btn-orange { display: inline-flex; align-items: center; gap: 6px; padding: 8px 16px; border-radius: 8px; font-size: 13px; font-weight: 600; font-family: Inter, 'Segoe UI', system-ui, sans-serif; background: #fd761a; color: #fff; border: none; cursor: pointer; box-shadow: 0 2px 10px rgba(253,118,26,0.30); transition: background 0.18s, box-shadow 0.18s, transform 0.15s; } .ds-btn-orange:hover { background: #9d4300; box-shadow: 0 4px 16px rgba(253,118,26,0.40); } .ds-btn-orange:active { transform: translateY(1px); } .ds-btn-orange:focus-visible { outline: none; box-shadow: 0 0 0 3px rgba(253,118,26,0.40); }"
+    },
+    {
+      "name": "Ghost Button",
+      "kind": "button",
+      "refersTo": "button-ghost",
+      "description": "Secondary and neutral actions. Does not compete visually with primary actions.",
+      "html": "<button class=\"ds-btn-ghost\">Cancelar</button>",
+      "css": ".ds-btn-ghost { display: inline-flex; align-items: center; gap: 6px; padding: 8px 16px; border-radius: 8px; font-size: 13px; font-weight: 600; font-family: Inter, 'Segoe UI', system-ui, sans-serif; background: none; color: #444651; border: 1px solid #c5c5d3; cursor: pointer; transition: border-color 0.18s, color 0.18s, transform 0.15s; } .ds-btn-ghost:hover { border-color: #00236f; color: #00236f; } .ds-btn-ghost:active { transform: translateY(1px); } .ds-btn-ghost:focus-visible { outline: none; box-shadow: 0 0 0 3px rgba(0,35,111,0.15); }"
+    },
+    {
+      "name": "Status Badge",
+      "kind": "chip",
+      "refersTo": "badge-navy",
+      "description": "Operational status indicator. All-caps, pill-shaped. Covers 7 semantic states. Always paired with a text label, never color alone.",
+      "html": "<div style=\"display:flex;gap:8px;flex-wrap:wrap\"><span class=\"ds-badge ds-badge--navy\">En Curso</span><span class=\"ds-badge ds-badge--orange\">Pendiente</span><span class=\"ds-badge ds-badge--success\">Aprobado</span><span class=\"ds-badge ds-badge--warning\">Vence Pronto</span><span class=\"ds-badge ds-badge--error\">Rechazado</span><span class=\"ds-badge ds-badge--info\">Informativo</span><span class=\"ds-badge ds-badge--neutral\">Borrador</span></div>",
+      "css": ".ds-badge { display: inline-flex; align-items: center; padding: 3px 10px; border-radius: 999px; font-size: 10px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; white-space: nowrap; font-family: Inter, 'Segoe UI', system-ui, sans-serif; } .ds-badge--navy { background: #dce1ff; color: #00236f; } .ds-badge--orange { background: rgba(253,118,26,0.15); color: #9d4300; } .ds-badge--success { background: #d1fae5; color: #065f46; } .ds-badge--warning { background: #fef3c7; color: #92400e; } .ds-badge--error { background: #fff4eb; color: #9d4300; } .ds-badge--info { background: #dbeafe; color: #1e3a8a; } .ds-badge--neutral { background: #f1f5f9; color: #475569; }"
+    },
+    {
+      "name": "KPI Card",
+      "kind": "card",
+      "refersTo": "kpi-card",
+      "description": "Operational metric tile with a top-border accent encoding status. Used in dashboard grids for at-a-glance status monitoring.",
+      "html": "<div class=\"ds-kpi-card ds-kpi-card--orange\"><p class=\"ds-kpi-label\">Cotizaciones Activas</p><p class=\"ds-kpi-value\">24</p><p class=\"ds-kpi-sub\">+3 esta semana</p></div>",
+      "css": ".ds-kpi-card { background: #ffffff; border: 1px solid #c5c5d3; border-top: 3px solid #00236f; border-radius: 14px; padding: 20px 22px; box-shadow: 0 2px 8px rgba(0,35,111,0.06); transition: box-shadow 0.2s, border-color 0.2s; } .ds-kpi-card--orange { border-top-color: #fd761a; } .ds-kpi-card--success { border-top-color: #12a05c; } .ds-kpi-card--warning { border-top-color: #d97706; } .ds-kpi-card--error { border-top-color: #9d4300; } .ds-kpi-label { font-size: 10px; font-weight: 700; letter-spacing: 0.10em; text-transform: uppercase; color: #444651; margin: 0 0 10px; font-family: Inter, 'Segoe UI', system-ui, sans-serif; } .ds-kpi-value { font-size: 32px; font-weight: 800; letter-spacing: -0.02em; color: #00236f; line-height: 1; margin: 0; font-family: Inter, 'Segoe UI', system-ui, sans-serif; } .ds-kpi-sub { font-size: 11px; color: #444651; margin: 8px 0 0; font-family: Inter, 'Segoe UI', system-ui, sans-serif; }"
+    },
+    {
+      "name": "Text Input",
+      "kind": "input",
+      "description": "Standard form input. No dedicated dp- class exists; this is the canonical spec to implement when building new inputs.",
+      "html": "<div class=\"ds-field\"><label class=\"ds-field-label\">Descripción de la carga</label><input class=\"ds-input\" type=\"text\" placeholder=\"Ej. Importación de equipos electrónicos\" /><p class=\"ds-field-hint\">Ingresa una descripción breve y clara</p></div>",
+      "css": ".ds-field { display: flex; flex-direction: column; gap: 6px; font-family: Inter, 'Segoe UI', system-ui, sans-serif; } .ds-field-label { font-size: 13px; font-weight: 600; color: #1a1b21; } .ds-input { border: 1px solid #c5c5d3; border-radius: 8px; padding: 8px 12px; font-size: 14px; font-family: inherit; background: #ffffff; color: #1a1b21; outline: none; transition: border-color 0.18s, box-shadow 0.18s; width: 100%; box-sizing: border-box; } .ds-input::placeholder { color: #6b7280; } .ds-input:focus { border-color: #00236f; box-shadow: 0 0 0 3px rgba(0,35,111,0.10); } .ds-input:disabled { background: #f4f3fa; color: #6b7280; cursor: not-allowed; } .ds-field-hint { font-size: 12px; color: #444651; margin: 0; }"
+    },
+    {
+      "name": "Nav Item (Sidebar)",
+      "kind": "nav",
+      "description": "Dashboard sidebar navigation item. Default, hover, and active states. The 3px white left border on active is the one permitted side-stripe in the system.",
+      "html": "<nav style=\"background:linear-gradient(180deg,#00236f 0%,#003b88 100%);padding:8px;border-radius:10px;display:flex;flex-direction:column;gap:2px;width:220px\"><a class=\"ds-nav-item\" href=\"#\">Mis Servicios</a><a class=\"ds-nav-item ds-nav-item--active\" href=\"#\">Cotizaciones</a><a class=\"ds-nav-item\" href=\"#\">Órdenes</a></nav>",
+      "css": ".ds-nav-item { display: flex; align-items: center; gap: 10px; padding: 9px 12px; border-radius: 10px; font-size: 13px; font-weight: 600; color: rgba(255,255,255,0.80); font-family: Inter, 'Segoe UI', system-ui, sans-serif; text-decoration: none; transition: background 0.15s, color 0.15s; } .ds-nav-item:hover { background: rgba(255,255,255,0.08); color: rgba(255,255,255,1); } .ds-nav-item--active { background: rgba(255,255,255,0.12); color: rgba(255,255,255,1); border-left: 3px solid rgba(255,255,255,0.90); padding-left: 9px; }"
+    },
+    {
+      "name": "Operation Timeline",
+      "kind": "custom",
+      "description": "The canonical status history component. Preferred over a log table for user-facing operation status. Dot color maps to semantic palette.",
+      "html": "<div class=\"ds-timeline\"><div class=\"ds-tl-item\"><span class=\"ds-tl-dot ds-tl-dot--success\"></span><div class=\"ds-tl-body\"><p class=\"ds-tl-date\">14 jun 2026 · 09:42</p><p class=\"ds-tl-text\">Documentos verificados por el agente aduanal</p></div></div><div class=\"ds-tl-item\"><span class=\"ds-tl-dot ds-tl-dot--orange\"></span><div class=\"ds-tl-body\"><p class=\"ds-tl-date\">13 jun 2026 · 16:15</p><p class=\"ds-tl-text\">Cotización aceptada por el cliente</p></div></div><div class=\"ds-tl-item\"><span class=\"ds-tl-dot ds-tl-dot--navy\"></span><div class=\"ds-tl-body\"><p class=\"ds-tl-date\">12 jun 2026 · 11:00</p><p class=\"ds-tl-text\">Solicitud de servicio recibida</p></div></div></div>",
+      "css": ".ds-timeline { display: flex; flex-direction: column; font-family: Inter, 'Segoe UI', system-ui, sans-serif; } .ds-tl-item { display: flex; gap: 12px; padding: 12px 0; border-bottom: 1px solid #e9e7ef; } .ds-tl-item:last-child { border-bottom: none; } .ds-tl-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; margin-top: 4px; } .ds-tl-dot--navy { background: #00236f; } .ds-tl-dot--orange { background: #fd761a; } .ds-tl-dot--success { background: #12a05c; } .ds-tl-dot--warning { background: #d97706; } .ds-tl-dot--error { background: #9d4300; } .ds-tl-dot--neutral { background: #c5c5d3; } .ds-tl-body { flex: 1; min-width: 0; } .ds-tl-date { font-size: 11px; color: #444651; margin: 0 0 3px; } .ds-tl-text { font-size: 13px; color: #1a1b21; line-height: 1.45; margin: 0; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "El Puerto de Control",
+    "overview": "AGD 2.0 is built around a single metaphor: the operations room of a major port — a place where professionals with real authority manage real cargo in real time. Every screen reflects that context. Information is dense and well-organized, not minimal and decorative. Status is always visible. Actions are deliberate. The interface recedes behind the work.\n\nThe palette is anchored in deep institutional navy (#00236f) — the color of expertise, of uniforms, of official documents. Against it, operational orange (#fd761a) fires only where it counts: active states, primary CTAs, status indicators that demand attention. The canvas is a barely-tinted cool white (#faf8ff) that reads as professional, not clinical. Shadows are navy-tinted rather than gray, ensuring depth feels atmospheric and on-brand.\n\nThis system explicitly rejects two things: the look of Venezuelan/LATAM government portals — Verdana tables, 3px blue borders, no hierarchy, no feedback, forms that feel like the 1990s. And the generic SaaS dashboard with a white sidebar and a Tailwind card grid that could belong to any startup. Navy + orange is a committed identity; diluting it into the neutral SaaS band erases the differentiation.",
+    "keyCharacteristics": [
+      "Institutional weight without bureaucratic friction",
+      "Dense information with clear scanning hierarchy (size, weight, color in strict cascade)",
+      "Active orange as a scarcity signal — its rarity makes it directional",
+      "Navy-tinted elevation that reads as atmospheric depth, not generic drop shadows",
+      "Touch responses that feel physical: translateY(1px) on active buttons, shadow-md on hover cards"
+    ],
+    "rules": [
+      { "name": "The Scarcity Rule",            "body": "Orange appears on ≤15% of any given screen surface. When everything is orange, nothing is a signal. The primary CTA on a page may be orange. Every other action is navy or ghost. Never two orange buttons in the same visual zone.", "section": "colors" },
+      { "name": "The No-Red Rule",              "body": "This system has no red. Error states use terracotta-deep (#9d4300). The institutional tone requires authority, not alarm. If the design starts adding red, the system has drifted.", "section": "colors" },
+      { "name": "The Compress-at-the-Top Rule", "body": "Title and display headings use negative tracking (-0.02em). Body and data text uses default tracking. Label text uses positive tracking (+0.08em+). The axis runs: display(−) → body(0) → label(+). Never add positive tracking to body copy.", "section": "typography" },
+      { "name": "The Weight-Not-Size Rule",      "body": "Hierarchy is expressed through font weight and color first, not dramatic scale jumps. Avoid intermediate sizes (15px, 17px, 19px) without a clear role assignment.", "section": "typography" },
+      { "name": "The Ambient Layer Rule",        "body": "Cards are never fully flat. The 0.06 navy shadow is always present on dp-card. Removing it collapses the depth hierarchy.", "section": "elevation" },
+      { "name": "The Navy Shadow Doctrine",      "body": "All shadows use rgba(0,35,111,…) at card and hover weight. Never rgba(0,0,0,0.06) for card-level shadows — the gray cast reads as generic.", "section": "elevation" }
+    ],
+    "dos": [
+      "Do use navy (#00236f) as the structural authority color for page headings, the sidebar, and primary workflow-confirming actions.",
+      "Do reserve orange (#fd761a) for the single most important initiating action on a screen, active navigation states, and status indicators requiring immediate attention.",
+      "Do maintain the navy shadow tint (rgba(0,35,111,…)) on all card-level and hover-elevation shadows.",
+      "Do use uppercase labels (+0.08em tracking, 700 weight, 10–12px) for table headers, card section labels, and badge text.",
+      "Do use .dp-badge status chips for all status values in tables and lists.",
+      "Do mark every state explicitly: loading, error, empty, and success.",
+      "Do keep the page container at 1280px max-width with 32px padding."
+    ],
+    "donts": [
+      "Don't build interfaces that look like Venezuelan/LATAM government portals: no Verdana, no tables with primary-colored borders on every row, no inputs without visible focus states, no screens without loading and error states.",
+      "Don't dilute the identity into generic SaaS: white sidebar, pale blue accent, identical card grids. Navy + orange is a committed brand — not a starter template to neutralize.",
+      "Don't use orange as a background color for large surfaces.",
+      "Don't use border-left or border-right greater than 1px as a decorative colored stripe on cards, list items, or callouts.",
+      "Don't add positive letter-spacing to body or data text.",
+      "Don't use the generic gray shadow rgba(0,0,0,0.08) for cards. The navy cast is required.",
+      "Don't communicate status through color alone. Always pair with a text label.",
+      "Don't introduce a third brand color. Navy + orange is the complete brand palette."
+    ]
+  }
+}

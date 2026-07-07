@@ -1,0 +1,52 @@
+{
+  "detector": {
+    "ignoreRules": [
+      "border-accent-on-rounded"
+    ],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "design-system-color",
+        "value": "#065f46",
+        "reason": "Success badge text per DESIGN.md component spec",
+        "createdAt": "2026-06-23T14:32:38.594Z"
+      },
+      {
+        "rule": "design-system-color",
+        "value": "#92400e",
+        "reason": "Warning badge text per DESIGN.md component spec",
+        "createdAt": "2026-06-23T14:32:38.671Z"
+      },
+      {
+        "rule": "design-system-color",
+        "value": "#475569",
+        "reason": "Neutral badge text intentional slate tone",
+        "createdAt": "2026-06-23T14:32:38.745Z"
+      },
+      {
+        "rule": "overused-font",
+        "value": "inter",
+        "reason": "Inter confirmed intentional per DESIGN.md",
+        "createdAt": "2026-06-23T14:32:38.818Z"
+      },
+      {
+        "rule": "design-system-radius",
+        "value": "2px",
+        "reason": "dp-divider decorative bar — micro-element below component scale",
+        "createdAt": "2026-06-23T14:35:04.989Z"
+      },
+      {
+        "rule": "design-system-radius",
+        "value": "5px",
+        "reason": "bar-chart fill — internal data-viz element, not a component",
+        "createdAt": "2026-06-23T14:35:05.139Z"
+      },
+      {
+        "rule": "design-system-radius",
+        "value": "4px",
+        "reason": "progress track/fill — internal data-viz element",
+        "createdAt": "2026-06-23T14:35:05.227Z"
+      }
+    ]
+  }
+}

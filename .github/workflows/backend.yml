@@ -1,0 +1,71 @@
+name: Backend CI
+
+on:
+  push:
+    branches: [main, develop]
+    paths:
+      - 'backend/**'
+      - 'db/**'
+      - '.github/workflows/backend.yml'
+  pull_request:
+    paths:
+      - 'backend/**'
+      - 'db/**'
+      - '.github/workflows/backend.yml'
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:15-alpine
+        env:
+          POSTGRES_DB: agd_marketplace_ci
+          POSTGRES_USER: agd_ci
+          POSTGRES_PASSWORD: ci_password
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U agd_ci -d agd_marketplace_ci"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+          cache-dependency-path: backend/package-lock.json
+
+      - name: Install dependencies
+        working-directory: backend
+        run: npm ci
+
+      - name: Apply DB migrations
+        env:
+          PGPASSWORD: ci_password
+        run: |
+          for f in db/migrations/*.sql; do
+            psql -h localhost -U agd_ci -d agd_marketplace_ci -f "$f"
+          done
+
+      - name: Typecheck + Build
+        working-directory: backend
+        run: npm run build
+
+      - name: Test
+        working-directory: backend
+        env:
+          NODE_ENV: test
+          POSTGRES_HOST: localhost
+          POSTGRES_PORT: 5432
+          POSTGRES_DB: agd_marketplace_ci
+          POSTGRES_USER: agd_ci
+          POSTGRES_PASSWORD: ci_password
+          JWT_SECRET: ci_secret_change_me
+          JWT_REFRESH_SECRET: ci_refresh_secret_change_me
+        run: npm test --if-present
